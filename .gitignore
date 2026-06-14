@@ -1,0 +1,17 @@
+# Python (ingest.py only)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Env / secrets — NEVER commit your API key
+.env
+
+# Live widget config holds a (throwaway) key — never commit it
+widget/config.js
+
+# OS
+.DS_Store
+
+# Note: corpus.json and vectors.json ARE committed — they are the demo's
+# knowledge base + precomputed embeddings, needed for the widget to work.

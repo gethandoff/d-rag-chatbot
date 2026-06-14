@@ -1,0 +1,4 @@
+# Only needed to (re)generate embeddings with ingest.py.
+# The widget itself is pure browser JS — no Python needed to run the demo.
+google-genai>=0.3        # Gemini embeddings; only used when GEMINI_API_KEY is set
+python-dotenv>=1.0       # load .env automatically (optional)

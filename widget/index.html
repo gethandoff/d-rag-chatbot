@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RAG Support Chatbot — demo</title>
+    <style>
+      :root { --accent: #2563eb; --ink: #0f172a; --muted: #64748b; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: #f8fafc; color: var(--ink); display: flex; min-height: 100vh;
+        align-items: center; justify-content: center; padding: 24px;
+      }
+      .wrap { width: 100%; max-width: 480px; }
+      h1 { font-size: 1.25rem; margin: 0 0 4px; }
+      p.sub { color: var(--muted); font-size: 0.9rem; margin: 0 0 16px; }
+      #rag-widget {
+        display: flex; flex-direction: column; height: 30rem; background: #fff;
+        border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      }
+      .head {
+        display: flex; align-items: center; gap: 8px; padding: 12px 16px;
+        border-bottom: 1px solid #f1f5f9; background: #f8fafc; font-weight: 600; font-size: 0.9rem;
+      }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; }
+      #rag-mode { margin-left: auto; font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+      #rag-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+      .msg { display: flex; }
+      .msg.user { justify-content: flex-end; }
+      .bubble { max-width: 85%; padding: 8px 12px; border-radius: 16px; font-size: 0.9rem; line-height: 1.4; }
+      .msg.bot .bubble { background: #f1f5f9; border-top-left-radius: 4px; }
+      .msg.user .bubble { background: var(--accent); color: #fff; border-top-right-radius: 4px; }
+      .cite { margin-top: 6px; font-size: 0.72rem; color: var(--muted); }
+      #rag-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #f1f5f9; }
+      #rag-input { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; outline: none; }
+      #rag-input:focus { border-color: var(--accent); }
+      #rag-send { padding: 8px 16px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; font-weight: 600; cursor: pointer; }
+      #rag-send:disabled { opacity: 0.5; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Support chatbot — RAG demo</h1>
+      <p class="sub">Answers from a fictional coffee roaster's docs only. Ask something off-topic and watch it decline.</p>
+
+      <div id="rag-widget">
+        <div class="head">
+          <span class="dot"></span> Summit &amp; Ember — Support
+          <span id="rag-mode"></span>
+        </div>
+        <div id="rag-log">
+          <div class="msg bot"><div class="bubble">Hi! Ask me about hours, shipping, returns, subscriptions, or our coffee. I only answer from the company's docs — and I'll tell you if I don't know.</div></div>
+        </div>
+        <form id="rag-form">
+          <input id="rag-input" type="text" autocomplete="off" placeholder="e.g. Do you ship internationally?" />
+          <button id="rag-send" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Optional: copy config.example.js to config.js to enable live Gemini answers -->
+    <script src="./config.js" onerror="void 0"></script>
+    <script src="./chat.js"></script>
+  </body>
+</html>
