@@ -9,7 +9,7 @@ This is the **always-on $0 demo**: it runs entirely in the browser as static fil
 backend, no serverless function, no second host. A live copy is embedded on the marketing
 site at `/work/rag-chatbot`.
 
-![demo](docs/demo.gif) <!-- record a GIF of the widget answering + declining an off-topic question -->
+![demo](docs/demo.png) <!-- live widget: answers a paraphrased subscription question, then declines an off-topic one -->
 
 ## How the $0 architecture works
 

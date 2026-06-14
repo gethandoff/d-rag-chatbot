@@ -157,8 +157,9 @@
     e.preventDefault();
     const q = input.value.trim();
     if (!q || busy) return;
+    // debounce only between sends — never blocks the first one
     const now = performance.now();
-    if (now - lastSend < 800) return;
+    if (lastSend && now - lastSend < 800) return;
     lastSend = now;
 
     if (sent >= SESSION_CAP) {
